@@ -12,7 +12,8 @@
   "rewrites": [
     { "source": "/ai", "destination": "/app.html" },
     { "source": "/ai/:path*", "destination": "/app.html" },
-    { "source": "/arrangor", "destination": "/app.html" }
+    { "source": "/arrangor", "destination": "/app.html" },
+    { "source": "/opp/:path*", "destination": "https://vaagal-opp.tony-moen94.workers.dev/opp/:path*" }
   ],
   "headers": [
     {
@@ -30,6 +31,10 @@
     {
       "source": "/(ai|ai/.*|arrangor)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/opp/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     }
   ],
   "crons": [{ "path": "/api/cron", "schedule": "15 4 * * *" }]
