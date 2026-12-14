@@ -94,9 +94,9 @@ export const GIFT_CONCERTS: GiftConcert[] = [
     start: '23:00',
     ageLimit: 20,
     price: 325,
-    // BILLETTLENKE: lim inn lenken her når billettsalget er offentlig, for eksempel ticketUrl: 'https://…'.
-    // Kortet får da «Kjøp billett»-knappen. Tony 14.12.2026: lenken skal ikke deles ennå.
-    ticketUrl: '',
+    // The band's own Hoopla page: 325 kr including fees (Tony confirmed sharing it 14.12.2026)
+    ticketUrl: 'https://vaagalband.hoopla.no/event/vaagal-stasjonsgaarden',
+    seller: 'Hoopla',
   },
   {
     id: 'olsen-pa-hjornet',
