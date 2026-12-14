@@ -1,0 +1,170 @@
+/*
+ * /julegave: the Christmas layer on top of the site's own look.
+ *
+ * Tickets with knife-sharp notches (the same idea as the notched plate on the
+ * «Bånn Gass» cover), a perforation, a gift tag and a little snow over the band
+ * photos. Hard edges only: no glows, no shadows, nothing tilted. The snow stands
+ * still for visitors who ask for reduced motion.
+ */
+
+/* A ticket: the card colour with a 1px line drawn on the inside, so the notches cut through the line too */
+.jg-ticket {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/*
+ * A notch: a square in the page colour, turned 45 degrees and centred on the
+ * ticket's edge. The ticket hides the outer half, which leaves a sharp V cut.
+ */
+.jg-notch {
+  position: absolute;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  background-color: var(--color-bg);
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+.jg-notch--start {
+  left: 0;
+  top: 0;
+}
+.jg-notch--end {
+  left: 100%;
+  top: 0;
+}
+
+/*
+ * Perforation: square holes in the page colour along the element's top edge,
+ * between the two notches. .jg-perf stays horizontal; .jg-stub (a concert
+ * card's tear-off part) turns vertical when the stub moves to the right.
+ */
+.jg-perf,
+.jg-stub {
+  position: relative;
+}
+.jg-perf::before,
+.jg-stub::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 16px;
+  top: -2px;
+  height: 4px;
+  background-image: repeating-linear-gradient(90deg, var(--color-bg) 0 4px, transparent 4px 10px);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .jg-stub::before {
+    left: -2px;
+    right: auto;
+    top: 16px;
+    bottom: 16px;
+    width: 4px;
+    height: auto;
+    background-image: repeating-linear-gradient(180deg, var(--color-bg) 0 4px, transparent 4px 10px);
+  }
+  /* The notches move to the top and bottom edges, where the stub starts */
+  .jg-stub > .jg-notch--end {
+    left: 0;
+    top: 100%;
+  }
+}
+
+/* A gift tag: orange card, pointed at the string end, with a punched hole you can see through */
+.jg-tag {
+  position: absolute;
+  z-index: 3;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 11px 0 25px;
+  background-color: var(--color-accent);
+  color: #0a0a0a;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  clip-path: polygon(12px 0, 100% 0, 100% 100%, 12px 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle at 13px 50%, transparent 3px, #000 3.5px);
+  mask: radial-gradient(circle at 13px 50%, transparent 3px, #000 3.5px);
+}
+@media (min-width: 768px) {
+  .jg-tag {
+    top: 16px;
+    right: 16px;
+    height: 38px;
+    padding: 0 14px 0 29px;
+    font-size: 18px;
+    clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+    -webkit-mask: radial-gradient(circle at 15px 50%, transparent 3.5px, #000 4px);
+    mask: radial-gradient(circle at 15px 50%, transparent 3.5px, #000 4px);
+  }
+}
+
+/*
+ * Snow over the photos: dots in two sizes, tiled, sliding down by a whole
+ * number of tiles so the loop has no seam. Only transform is animated, so the
+ * phone's GPU moves it without repainting.
+ */
+.jg-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.jg-snow::before,
+.jg-snow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  will-change: transform;
+}
+.jg-snow::before {
+  top: -240px;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(255 255 255 / 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgb(255 255 255 / 0.65) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle, rgb(255 255 255 / 0.4) 0 0.8px, transparent 1.3px);
+  background-size: 120px 120px;
+  background-position: 13px 27px, 71px 88px, 101px 4px, 42px 63px;
+  animation: jg-snow-small 30s linear infinite;
+}
+.jg-snow::after {
+  top: -320px;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.9) 0 1.6px, transparent 2.1px),
+    radial-gradient(circle, rgb(255 255 255 / 0.7) 0 1.4px, transparent 1.9px);
+  background-size: 160px 160px;
+  background-position: 37px 51px, 118px 129px;
+  animation: jg-snow-big 22s linear infinite;
+}
+@keyframes jg-snow-small {
+  to {
+    transform: translate3d(0, 240px, 0);
+  }
+}
+@keyframes jg-snow-big {
+  to {
+    transform: translate3d(0, 320px, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-snow::before,
+  .jg-snow::after {
+    animation: none;
+  }
+}

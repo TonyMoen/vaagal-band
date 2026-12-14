@@ -5,6 +5,7 @@
  */
 import { ABOUT, BAND, BOOKING_FAQ, HIGHLIGHTS, SITE_URL, memberSentence } from '@/lib/band'
 import { longDate, venueLabel, playedAt } from '@/lib/concerts'
+import { JULEGAVE_PATH, giftConcertLlmsLines } from '@/lib/julegave'
 import { songPath, typeLabel, yearOf } from '@/lib/songs'
 import type { InitialData } from '@/lib/initialData'
 
@@ -65,7 +66,9 @@ export function buildLlmsTxt(data: InitialData): string {
     `- [Konserter](${SITE_URL}/konserter): kommende og tidligere konserter`,
     `- [Bandet](${SITE_URL}/bandet): historien, medlemmene, spørsmål og svar`,
     `- [Diskografi](${SITE_URL}/diskografi): alle utgivelser med lenker til strømmetjenester`,
+    `- [Julegave](${SITE_URL}${JULEGAVE_PATH}): alle kommende konserter med billetter, til å gi bort i julegave`,
     '',
+    ...giftConcertLlmsLines(data.today),
   ]
 
   if (data.concerts.length) {

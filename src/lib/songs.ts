@@ -33,6 +33,7 @@ const RESERVED_SLUGS = new Set([
   "kontakt-oss",
   "arrangor",
   "merch",
+  "julegave",
   "ai",
   "assets",
 ])

@@ -8,6 +8,7 @@ import Diskografi from "./pages/Diskografi";
 import Booking from "./pages/Booking";
 import KontaktOss from "./pages/KontaktOss";
 import Merch from "./pages/Merch";
+import Julegave from "./pages/Julegave";
 import Sang from "./pages/Sang";
 import NotFoundPage from "./pages/NotFoundPage";
 import { LoadingSpinner } from "./components/LoadingSpinner";
@@ -39,6 +40,7 @@ export const routes: RouteObject[] = [
       { path: "kontakt-oss", element: <KontaktOss /> },
       { path: "arrangor", lazy: onDemand(() => import("./pages/Arrangoerer")), hydrateFallbackElement: pageLoading },
       { path: "merch", element: <Merch /> },
+      { path: "julegave", element: <Julegave /> },
       // One page per release: vaagalband.no/<slug>. Unknown slugs render the 404 page.
       { path: ":slug", element: <Sang /> },
       { path: "*", element: <NotFoundPage /> },
@@ -64,4 +66,4 @@ export const routes: RouteObject[] = [
 ];
 
 /** Public pages the build renders to static HTML (song pages are added from Sanity). */
-export const STATIC_PAGES = ["/", "/konserter", "/bandet", "/diskografi", "/booking", "/merch", "/kontakt-oss"];
+export const STATIC_PAGES = ["/", "/konserter", "/bandet", "/diskografi", "/booking", "/merch", "/kontakt-oss", "/julegave"];
