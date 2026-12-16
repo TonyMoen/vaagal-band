@@ -3,7 +3,7 @@
  * so search engines and AI models join the pages into one picture: one band,
  * its members, its songs and its concerts.
  */
-import { BAND, SITE_URL, type Faq } from '@/lib/band'
+import { BAND, SITE_URL, answerText, type Faq } from '@/lib/band'
 import { portraitSrc } from '@/lib/photos'
 import { imageUrl } from '@/lib/sanity/image'
 import { songPath } from '@/lib/songs'
@@ -66,7 +66,7 @@ export function bandNode({ members = [], releases = [] }: { members?: BandMember
  * A credit like "Stine Heimsvik / Heimsvik foto" also names the studio; the creator
  * is the person before the slash.
  */
-export function photoNode(image: CreditedImage, contentUrl: string, caption?: string | null): Node {
+export function photoNode(image: Pick<CreditedImage, 'credit'>, contentUrl: string, caption?: string | null): Node {
   const credit = image.credit?.trim()
   return {
     '@type': 'ImageObject',
@@ -153,7 +153,7 @@ export function faqNode(items: Faq[]): Node {
     mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
-      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      acceptedAnswer: { '@type': 'Answer', text: answerText(item) },
     })),
   }
 }

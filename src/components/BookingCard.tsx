@@ -10,12 +10,9 @@ import { cn } from "@/lib/utils"
 export default function BookingCard({
   className,
   headingLevel = "h2",
-  showMore = true,
 }: {
   className?: string
   headingLevel?: "h2" | "h3"
-  /** Link to the booking page under the buttons (off on the booking page itself) */
-  showMore?: boolean
 }) {
   const Heading = headingLevel
 
@@ -42,14 +39,12 @@ export default function BookingCard({
           {BOOKING.email}
         </a>
       </div>
-      {showMore && (
-        <Link
-          to="/booking"
-          className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[var(--color-accent-hover)] hover:underline"
-        >
-          Alt om booking og rider &rarr;
-        </Link>
-      )}
+      <Link
+        to="/booking"
+        className="mt-3 inline-flex min-h-[44px] items-center text-[15px] font-semibold text-[var(--color-accent-hover)] hover:underline"
+      >
+        Alt om booking &rarr;
+      </Link>
     </section>
   )
 }

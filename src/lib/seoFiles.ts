@@ -3,7 +3,7 @@
  * llms.txt, a plain-text summary for AI tools (https://llmstxt.org). Both come
  * from the same data as the pages, so they never disagree with the site.
  */
-import { ABOUT, BAND, BOOKING_FAQ, HIGHLIGHTS, SITE_URL, memberSentence } from '@/lib/band'
+import { ABOUT, BAND, BOOKING_FAQ, HIGHLIGHTS, SITE_URL, answerText, memberSentence } from '@/lib/band'
 import { longDate, venueLabel, playedAt } from '@/lib/concerts'
 import { JULEGAVE_PATH, giftConcertLlmsLines } from '@/lib/julegave'
 import { songPath, typeLabel, yearOf } from '@/lib/songs'
@@ -51,7 +51,7 @@ export function buildLlmsTxt(data: InitialData): string {
     `- Fra: ${BAND.hometown}, ${BAND.region}`,
     `- Startet: ${BAND.founded}`,
     ...(members ? [`- Medlemmer: ${members}`] : []),
-    `- Konsert: ${BAND.setLength}, bare egne låter`,
+    `- Konsert: vanligvis ${BAND.setLength}, mest egne låter og noen covers`,
     `- Spiller på: ${BAND.eventTypes.join(', ')}, i ${BAND.coverage}`,
     `- Booking: ${BAND.booking.agency}, ${BAND.booking.phoneLabel}, ${BAND.booking.email}`,
     `- E-post til bandet: ${BAND.email}`,
@@ -62,7 +62,7 @@ export function buildLlmsTxt(data: InitialData): string {
     '',
     '## Sider',
     '',
-    `- [Booking](${SITE_URL}/booking): hva arrangører får, rider og kontakt`,
+    `- [Booking](${SITE_URL}/booking): hva arrangører får, hvor bandet har spilt, bilder og inputliste, og skjema for å spørre om dato og pris`,
     `- [Konserter](${SITE_URL}/konserter): kommende og tidligere konserter`,
     `- [Bandet](${SITE_URL}/bandet): historien, medlemmene, spørsmål og svar`,
     `- [Diskografi](${SITE_URL}/diskografi): alle utgivelser med lenker til strømmetjenester`,
@@ -93,7 +93,7 @@ export function buildLlmsTxt(data: InitialData): string {
   }
 
   lines.push('## Spørsmål fra arrangører', '')
-  for (const item of BOOKING_FAQ) lines.push(`- ${item.question} ${item.answer}`)
+  for (const item of BOOKING_FAQ) lines.push(`- ${item.question} ${answerText(item)}`)
   lines.push('', '## Profiler', '', ...BAND.profiles.map((url) => `- ${url}`), '')
 
   return lines.join('\n')

@@ -4,8 +4,7 @@ import { promoterMaterialsQuery } from '@/lib/sanity/queries'
 import type { PromoterMaterials } from '@/types/sanity'
 
 /**
- * Promoter materials (riders, press kit) for the unlisted /arrangor page and
- * the rider link on the booking page.
+ * Promoter materials (riders, press kit) for the unlisted /arrangor page.
  *
  * @returns { data, loading, error }
  */

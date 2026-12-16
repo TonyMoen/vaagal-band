@@ -76,7 +76,7 @@ api/cron.js              # Daily rebuild and IndexNow ping (Vercel cron)
 - **Concert listings** — upcoming and earlier shows from Bandsintown
 - **Embedded media** — Spotify and YouTube players that load when tapped (no third-party cookies before that)
 - **Readable without JavaScript** — every public page is real HTML for search engines, link previews and AI crawlers, with JSON-LD, a sitemap and llms.txt (see [docs/seo.md](docs/seo.md))
-- **Booking page** — facts, earlier venues and answers for organisers at /booking
+- **Booking page** — /booking sells the band to organisers and holds what they need: numbers, songs, gigs, answers, a request form and files to download. Its text and numbers are in `src/lib/bookingPage.ts`
 - **Responsive design** — mobile-first layout with Tailwind CSS
 - **Promoter page** — dedicated section for event organizers
 

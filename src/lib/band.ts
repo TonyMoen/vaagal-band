@@ -42,13 +42,14 @@ export const BAND = {
 
 /** The "Om Vågal" text: plain sentences that answer who, where, since when and what. */
 export const ABOUT = [
-  'Vågal er et av Norges mest populære nye bygdeband. Bandet fra Notodden i Telemark ble startet i 2023 og spiller bygderock og norsk country, med bare egne låter laget for allsang, dans og fullt trøkk.',
+  'Vågal er et av Norges mest populære nye bygdeband. Bandet fra Notodden i Telemark ble startet i 2023 og spiller bygderock og norsk country, med egne låter laget for allsang, dans og fullt trøkk.',
   'Debutsingelen «Rådebank» kom høsten 2023, havnet rett på Spotifys New Music Friday og lå i flere uker på Spotifys topp 50 over mest delte låter. «I baksetet i min Chevrolet» nådde 7. plass på samme liste, og i dag har bandet titusenvis av lyttere på Spotify hver måned.',
   'Siden har Vågal spilt på festivaler, bygdefester og puber over store deler av Østlandet og Sørlandet, blant annet Sommerbust i Kristiansand, Slåttefestivalen i Hjartdal, Kamerinafestivalen og Solfesten på Rjukan.',
 ]
 
 /**
- * Why organisers book Vågal: the proof behind "populært bygdeband".
+ * Why organisers book Vågal: the proof behind "populært bygdeband", for llms.txt.
+ * The booking page has its own numbers (bookingPage.ts).
  * Keep every line checkable (Spotify: 34 297 monthly listeners on 2 Oct 2026).
  */
 export const HIGHLIGHTS = [
@@ -60,7 +61,13 @@ export const HIGHLIGHTS = [
 
 export interface Faq {
   question: string
-  answer: string
+  /** Running text, or a list of points */
+  answer: string | string[]
+}
+
+/** An answer as running text, for the structured data and llms.txt: each point becomes a sentence. */
+export function answerText({ answer }: Faq): string {
+  return typeof answer === 'string' ? answer : answer.map((point) => `${point}.`).join(' ')
 }
 
 /** Questions about the band, for the Bandet page (and its FAQ data). */
@@ -89,28 +96,31 @@ export function bandFaq(memberLine: string): Faq[] {
 /** Questions organisers ask, for the booking page (and its FAQ data). */
 export const BOOKING_FAQ: Faq[] = [
   {
-    question: 'Hvorfor booke Vågal?',
+    question: 'Hva får vi?',
+    answer: [
+      'Egne låter med bygderock og norsk country, laget for allsang og dans',
+      `Vanligvis ${BAND.setLength}, men vi tilpasser oss deres behov`,
+    ],
+  },
+  {
+    question: 'Hva må vi ordne?',
+    answer: ['Scene eller gulvplass, og strøm', 'Lys, for vi har ikke med lystekniker', 'Backstage som kan låses'],
+  },
+  {
+    question: 'Må vi ha lydanlegg?',
     answer:
-      'Vågal er et av Norges mest populære nye bygdeband, med norsk country og bygderock som får salen til å synge med fra første refreng. Bandet har titusenvis av lyttere på Spotify hver måned og har spilt på blant annet Sommerbust, Slåttefestivalen og Solfesten på Rjukan.',
+      'Nei, vi er fleksible. Vi bruker gjerne lydanlegget og backlinen deres, og da er vi klare på én time. Mangler dere noe, samarbeider vi med lydtekniker og leier inn PA. In-ear har vi med uansett.',
   },
   {
     question: 'Hva koster det å booke Vågal?',
-    answer: 'Prisen avhenger av dato, sted og reisevei. Ta kontakt, så får dere et tilbud.',
+    answer: 'Prisen kommer an på dato, sted og reisevei. Send dato og sted, så får dere et tilbud.',
   },
-  { question: 'Hvor lang er konserten?', answer: 'Vanligvis 2 × 45 minutter.' },
-  {
-    question: 'Spiller dere covers?',
-    answer: 'Nei. Vi spiller egne låter: bygderock og norsk country som publikum synger med på.',
-  },
+  { question: 'Spiller dere covers?', answer: 'Mest egne låter og noen covers.' },
   { question: 'Hvor i landet spiller dere?', answer: 'Over hele Norge. Bandet holder til på Notodden i Telemark.' },
   {
     question: 'Hva slags arrangementer spiller dere på?',
     answer:
       'Festivaler, bygdefester, puber og klubber, firmafester og julebord, bryllup og private fester. Trenger dere et band til fest, er det bare å ta kontakt.',
-  },
-  {
-    question: 'Hva trenger dere av teknikk og bevertning?',
-    answer: 'Alt står i den tekniske rideren og hospitality-rideren. Dem får dere tilsendt sammen med pressebilder og logoer når konserten er booket.',
   },
 ]
 

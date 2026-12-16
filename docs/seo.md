@@ -40,6 +40,7 @@ questions as `FAQPage`, and breadcrumbs.
 All facts about the band (hometown, founding year, genres, set length, event
 types, booking contact, official profiles) live in **`src/lib/band.ts`**. The
 pages, the JSON-LD and llms.txt all read from there, so they never disagree.
+The booking page's own numbers, songs, gigs and files are in `src/lib/bookingPage.ts`.
 Members, releases, the hero and the press kit live in Sanity.
 
 ## Keeping the pages fresh
