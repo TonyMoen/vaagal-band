@@ -1,4 +1,5 @@
-import { Outlet } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { Outlet, useLocation, useNavigationType } from "react-router-dom";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import NavBar from "./components/NavBar";
@@ -9,7 +10,21 @@ import { Toaster } from "@/components/ui/toaster";
 // Vercel dashboard; until then their scripts 404. Set VITE_ANALYTICS=on when you do.
 const analyticsOn = import.meta.env.VITE_ANALYTICS === "on";
 
+/**
+ * A link to another page opens it at the top. Back, forward and reload are left to the
+ * browser, which remembers where you were. (React Router's own <ScrollRestoration> takes
+ * over those too, and then fights plain #links such as "Send dato" on /booking.)
+ */
+function useStartAtTop() {
+  const { key, hash } = useLocation();
+  const how = useNavigationType();
+  useLayoutEffect(() => {
+    if (how !== "POP" && !hash) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [key, hash, how]);
+}
+
 export default function App() {
+  useStartAtTop();
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--color-bg)] text-[var(--color-text)]">
       {/* First stop for keyboard and screen-reader users: past the navigation */}
