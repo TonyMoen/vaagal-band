@@ -1,7 +1,8 @@
 import { useState } from "react"
 import YoutubeWidget from "@/components/YoutubeWidget"
 import { VIDEO } from "@/lib/bookingPage"
-import poster from "@/assets/booking/video-1280.webp"
+import poster960 from "@/assets/booking/video-960.webp"
+import poster1600 from "@/assets/booking/video-1600.webp"
 import { PlayIcon } from "./icons"
 import s from "./booking.module.css"
 
@@ -18,7 +19,15 @@ export default function VideoPoster() {
       onClick={() => setPlaying(true)}
       aria-label={`Spill musikkvideoen ${VIDEO.title}`}
     >
-      <img src={poster} alt="" width={1280} height={600} loading="lazy" />
+      <img
+        src={poster1600}
+        srcSet={`${poster960} 960w, ${poster1600} 1600w`}
+        sizes="(min-width: 1200px) 635px, (min-width: 1024px) 55vw, 100vw"
+        alt=""
+        width={1600}
+        height={900}
+        loading="lazy"
+      />
       <span className={s.play}>
         <span className={s.playIcon}>
           <PlayIcon size={28} />

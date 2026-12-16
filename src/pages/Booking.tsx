@@ -32,21 +32,27 @@ import { bandNode, breadcrumbNode, faqNode, graph, photoNode } from "@/lib/schem
 import { cn } from "@/lib/utils"
 import hero1440 from "@/assets/booking/hero-1440.webp"
 import hero2000 from "@/assets/booking/hero-2000.webp"
+import hero3000 from "@/assets/booking/hero-3000.webp"
 import heroPhone640 from "@/assets/booking/hero-phone-640.webp"
 import heroPhone1000 from "@/assets/booking/hero-phone-1000.webp"
 import heroPhone1400 from "@/assets/booking/hero-phone-1400.webp"
+import heroPhone2100 from "@/assets/booking/hero-phone-2100.webp"
 import band1440 from "@/assets/booking/band-1440.webp"
 import band2600 from "@/assets/booking/band-2600.webp"
+import band3840 from "@/assets/booking/band-3840.webp"
 import bandPhone640 from "@/assets/booking/band-phone-640.webp"
 import bandPhone1200 from "@/assets/booking/band-phone-1200.webp"
+import bandPhone1600 from "@/assets/booking/band-phone-1600.webp"
 import barn720 from "@/assets/booking/barn-720.webp"
 import barn1400 from "@/assets/booking/barn-1400.webp"
 import hall1400 from "@/assets/booking/hall-1400.webp"
 import hall2200 from "@/assets/booking/hall-2200.webp"
 import hallPhone640 from "@/assets/booking/hall-phone-640.webp"
 import hallPhone1100 from "@/assets/booking/hall-phone-1100.webp"
+import hallPhone1500 from "@/assets/booking/hall-phone-1500.webp"
 import album480 from "@/assets/booking/album-480.webp"
 import album1000 from "@/assets/booking/album-1000.webp"
+import album1300 from "@/assets/booking/album-1300.webp"
 import press1 from "@/assets/booking/press-1.webp"
 import press2 from "@/assets/booking/press-2.webp"
 import press3 from "@/assets/booking/press-3.webp"
@@ -104,14 +110,14 @@ export default function Booking() {
         <picture>
           <source
             media="(max-width: 1023px)"
-            srcSet={`${heroPhone640} 640w, ${heroPhone1000} 1000w, ${heroPhone1400} 1400w`}
+            srcSet={`${heroPhone640} 640w, ${heroPhone1000} 1000w, ${heroPhone1400} 1400w, ${heroPhone2100} 2100w`}
             sizes="100vw"
             width={1000}
             height={1347}
           />
           <img
             src={hero2000}
-            srcSet={`${hero1440} 1440w, ${hero2000} 2000w`}
+            srcSet={`${hero1440} 1440w, ${hero2000} 2000w, ${hero3000} 3000w`}
             sizes="(min-width: 1500px) 1500px, 100vw"
             alt="Vågal på scenen på Skotselv Bygdefestival"
             width={2000}
@@ -206,14 +212,14 @@ export default function Booking() {
           <picture>
             <source
               media={PHONE}
-              srcSet={`${bandPhone640} 640w, ${bandPhone1200} 1200w`}
+              srcSet={`${bandPhone640} 640w, ${bandPhone1200} 1200w, ${bandPhone1600} 1600w`}
               sizes="100vw"
               width={1200}
               height={900}
             />
             <img
               src={band2600}
-              srcSet={`${band1440} 1440w, ${band2600} 2600w`}
+              srcSet={`${band1440} 1440w, ${band2600} 2600w, ${band3840} 3840w`}
               sizes="100vw"
               alt="Hele Vågal på scenen: gitar, vokal, trommer og bass"
               width={2600}
@@ -236,7 +242,7 @@ export default function Booking() {
           <img
             className={s.cover}
             src={album1000}
-            srcSet={`${album480} 480w, ${album1000} 1000w`}
+            srcSet={`${album480} 480w, ${album1000} 1000w, ${album1300} 1300w`}
             sizes="(min-width: 1200px) 432px, (min-width: 768px) 36vw, 100vw"
             alt="Coveret til albumet «Bånn Gass»"
             width={1000}
@@ -260,7 +266,7 @@ export default function Booking() {
                 src={barn1400}
                 srcSet={`${barn720} 720w, ${barn1400} 1400w`}
                 sizes="(min-width: 1200px) 430px, (min-width: 768px) 36vw, 100vw"
-                alt="Publikum med hendene i været foran scenen på Hustveitlåven"
+                alt="Fullt hus på Hustveitlåven: publikum foran scenen, under lysslynger i taket"
                 width={1400}
                 height={1680}
                 loading="lazy"
@@ -285,7 +291,7 @@ export default function Booking() {
               <picture>
                 <source
                   media={PHONE}
-                  srcSet={`${hallPhone640} 640w, ${hallPhone1100} 1100w`}
+                  srcSet={`${hallPhone640} 640w, ${hallPhone1100} 1100w, ${hallPhone1500} 1500w`}
                   sizes="100vw"
                   width={1100}
                   height={902}
