@@ -102,9 +102,6 @@ export interface PortableTextBlock {
  */
 export interface PromoterMaterials {
   _id: string
-  technicalRider?: string // URL from asset
-  hospitalityRiderPdf?: string // URL from asset
-  hospitalityRider?: PortableTextBlock[] // shown only while no PDF is uploaded
   bandBioShort?: string
   bandBioLong?: PortableTextBlock[]
   pressPhotos?: SanityImageSource[]

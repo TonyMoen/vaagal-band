@@ -62,7 +62,7 @@ export function buildLlmsTxt(data: InitialData): string {
     '',
     '## Sider',
     '',
-    `- [Booking](${SITE_URL}/booking): hva arrangører får, hvor bandet har spilt, bilder og inputliste, og skjema for å spørre om dato og pris`,
+    `- [Booking](${SITE_URL}/booking): hva arrangører får, hvor bandet har spilt, teknisk rider, stageplot og bilder, og skjema for å spørre om dato og pris`,
     `- [Konserter](${SITE_URL}/konserter): kommende og tidligere konserter`,
     `- [Bandet](${SITE_URL}/bandet): historien, medlemmene, spørsmål og svar`,
     `- [Diskografi](${SITE_URL}/diskografi): alle utgivelser med lenker til strømmetjenester`,

@@ -82,14 +82,11 @@ export const latestReleaseQuery = `*[_type == "release" && (pinToHero == true ||
 }`
 
 /**
- * Promoter materials query - fetches the press kit and rider content
+ * Promoter materials query - fetches the press kit (the riders are files in public/filer)
  * Returns: Single promoterMaterials document with all fields
  */
 export const promoterMaterialsQuery = `*[_type == "promoterMaterials"][0] {
   _id,
-  "technicalRider": technicalRider.asset->url,
-  "hospitalityRiderPdf": hospitalityRiderFile.asset->url,
-  hospitalityRider,
   bandBioShort,
   bandBioLong,
   pressPhotos,

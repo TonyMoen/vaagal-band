@@ -4,6 +4,7 @@ import { ErrorMessage } from "@/components/ErrorMessage"
 import { PageHero } from "@/components/PageHero"
 import SEO from "@/components/SEO"
 import { urlFor } from "@/lib/sanity/image"
+import { HOSPITALITY_RIDER, TECH_FILES } from "@/lib/bookingPage"
 import { Button } from "@/components/ui/button"
 import { Download, Mail, Phone, ExternalLink } from "lucide-react"
 import { PortableText } from "@portabletext/react"
@@ -83,61 +84,53 @@ export default function Arrangoerer() {
       />
       <PageHero title="FOR ARRANGØRER" subtitle="Pressepakke og rider informasjon" />
       <main className="container-page py-10 md:py-14 space-y-16">
-        {/* Technical Rider Section */}
-        {data.technicalRider && (
-          <section className="space-y-6">
-            <h2 className="font-condensed text-2xl font-bold text-[var(--color-text)] md:text-3xl">
-              TEKNISK RIDER
-            </h2>
-            <div className="rounded-none bg-[var(--color-surface)] p-6 md:p-8">
-              <p className="mb-6 text-[var(--color-muted)]">
-                Komplett teknisk rider med stageplott, inputliste, lyd- og lyskrav.
-              </p>
-              <Button
-                size="touch"
-                className="bg-[var(--color-cta)] hover:bg-[var(--color-cta-hover)] text-white"
-                asChild
-              >
-                <a href={data.technicalRider} download target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-4 w-4" />
-                  Last ned teknisk rider (PDF)
-                </a>
-              </Button>
+        {/* Riders: files in public/filer, the same as on /booking. Not from Sanity. */}
+        <section className="space-y-6">
+          <h2 className="font-condensed text-2xl font-bold text-[var(--color-text)] md:text-3xl">
+            TEKNISK RIDER
+          </h2>
+          <div className="rounded-none bg-[var(--color-surface)] p-6 md:p-8">
+            <p className="mb-6 text-[var(--color-muted)]">
+              Rider, inputliste og stageplot ligger hver for seg, klare til å legge ved kontrakten.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {TECH_FILES.map(({ name, href }) => (
+                <Button
+                  key={href}
+                  size="touch"
+                  className="bg-[var(--color-cta)] hover:bg-[var(--color-cta-hover)] text-white"
+                  asChild
+                >
+                  <a href={href} download>
+                    <Download className="mr-2 h-4 w-4" />
+                    Last ned {name.toLowerCase()} (PDF)
+                  </a>
+                </Button>
+              ))}
             </div>
-          </section>
-        )}
+          </div>
+        </section>
 
-        {/* Hospitality Rider: a PDF download like the technical rider; the old text only until a PDF is uploaded */}
-        {(data.hospitalityRiderPdf || (data.hospitalityRider && data.hospitalityRider.length > 0)) && (
-          <section className="space-y-6">
-            <h2 className="font-condensed text-2xl font-bold text-[var(--color-text)] md:text-3xl">
-              HOSPITALITY RIDER
-            </h2>
-            <div className="rounded-none bg-[var(--color-surface)] p-6 md:p-8">
-              {data.hospitalityRiderPdf ? (
-                <>
-                  <p className="mb-6 text-[var(--color-muted)]">
-                    Mat, drikke og backstage: alt bandet trenger på konsertdagen.
-                  </p>
-                  <Button
-                    size="touch"
-                    className="bg-[var(--color-cta)] hover:bg-[var(--color-cta-hover)] text-white"
-                    asChild
-                  >
-                    <a href={data.hospitalityRiderPdf} download target="_blank" rel="noopener noreferrer">
-                      <Download className="mr-2 h-4 w-4" />
-                      Last ned hospitality rider (PDF)
-                    </a>
-                  </Button>
-                </>
-              ) : (
-                <div className="prose prose-invert max-w-none text-[var(--color-text)] break-words">
-                  <PortableText value={data.hospitalityRider ?? []} />
-                </div>
-              )}
-            </div>
-          </section>
-        )}
+        <section className="space-y-6">
+          <h2 className="font-condensed text-2xl font-bold text-[var(--color-text)] md:text-3xl">
+            HOSPITALITY RIDER
+          </h2>
+          <div className="rounded-none bg-[var(--color-surface)] p-6 md:p-8">
+            <p className="mb-6 text-[var(--color-muted)]">
+              Mat, drikke og backstage: alt bandet trenger på konsertdagen.
+            </p>
+            <Button
+              size="touch"
+              className="bg-[var(--color-cta)] hover:bg-[var(--color-cta-hover)] text-white"
+              asChild
+            >
+              <a href={HOSPITALITY_RIDER} download>
+                <Download className="mr-2 h-4 w-4" />
+                Last ned hospitality rider (PDF)
+              </a>
+            </Button>
+          </div>
+        </section>
 
         {/* Press Kit Section */}
         <section className="space-y-6">

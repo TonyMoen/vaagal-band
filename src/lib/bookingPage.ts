@@ -80,11 +80,20 @@ export function bookedGigs(today: string): Gig[] {
   return GIGS.filter((gig) => gig.date >= today).sort((a, b) => a.date.localeCompare(b.date))
 }
 
-/** Files in public/filer, open to everyone. The old technical rider (five musicians) is not among them. */
-export const FILES = [
+/**
+ * Files in public/filer, open to everyone. The riders are made with tools/lag-rider.py in the band folder
+ * (Desktop/Vågal). One file each, because the booking agency adds them to its contracts one by one.
+ */
+export const TECH_FILES = [
+  { name: 'Teknisk rider', detail: 'PDF, 1 side', href: '/filer/vaagal-teknisk-rider.pdf' },
   { name: 'Inputliste', detail: 'PDF, 16 kanaler', href: '/filer/vaagal-inputliste.pdf' },
-  { name: 'Logo', detail: 'PNG', href: '/filer/vaagal-logo.png' },
+  { name: 'Stageplot', detail: 'PDF, hvem som står hvor', href: '/filer/vaagal-stageplot.pdf' },
 ]
+
+export const FILES = [...TECH_FILES, { name: 'Logo', detail: 'PNG', href: '/filer/vaagal-logo.png' }]
+
+/** Only on /arrangor: the band agrees on food and drinks from place to place, so it is not on the booking page. */
+export const HOSPITALITY_RIDER = '/filer/vaagal-hospitality-rider.pdf'
 
 /** Text the organiser copies into the Facebook event, with the gaps to fill in */
 export const EVENT_TEXT = `Vågal og [arrangør] inviterer til en skikkelig bygdefest [dato]. Hold av datoen!

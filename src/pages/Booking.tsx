@@ -375,8 +375,8 @@ export default function Booking() {
                 </li>
                 <li>
                   <div>
-                    <b>Hent bilder og inputliste</b>
-                    Logo, pressebilder og tekst til arrangementet ligger klart på denne siden.
+                    <b>Hent rider og bilder</b>
+                    Teknisk rider, stageplot, logo, pressebilder og tekst til arrangementet ligger klart på denne siden.
                   </div>
                 </li>
               </ol>

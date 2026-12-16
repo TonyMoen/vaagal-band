@@ -35,6 +35,10 @@
     {
       "source": "/opp/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
+    },
+    {
+      "source": "/filer/(.*).pdf",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ],
   "crons": [{ "path": "/api/cron", "schedule": "15 4 * * *" }]

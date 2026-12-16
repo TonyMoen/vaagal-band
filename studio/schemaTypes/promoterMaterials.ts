@@ -9,7 +9,7 @@ export default defineType({
       name: 'technicalRider',
       title: 'Technical Rider (PDF)',
       type: 'file',
-      description: 'Upload stage plot and input list PDF',
+      description: 'Ikke i bruk. Riderne på nettsida ligger i public/filer i koden, ikke her.',
       options: {
         accept: '.pdf',
       },
@@ -18,7 +18,7 @@ export default defineType({
       name: 'hospitalityRiderFile',
       title: 'Hospitality Rider (PDF)',
       type: 'file',
-      description: 'Last opp hospitality-rideren som PDF. Vises som nedlastingsknapp på arrangørsiden, slik som den tekniske rideren.',
+      description: 'Ikke i bruk. Riderne på nettsida ligger i public/filer i koden, ikke her.',
       options: {
         accept: '.pdf',
       },
@@ -28,7 +28,7 @@ export default defineType({
       title: 'Hospitality Rider (tekst)',
       type: 'array',
       of: [{type: 'block'}],
-      description: 'Vises bare så lenge ingen PDF er lastet opp over.',
+      description: 'Ikke i bruk. Riderne på nettsida ligger i public/filer i koden, ikke her.',
     }),
     defineField({
       name: 'bandBioShort',
