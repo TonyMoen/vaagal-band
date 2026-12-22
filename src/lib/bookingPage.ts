@@ -54,7 +54,7 @@ export interface Gig {
 /** A gig moves from "Booket" to "Her har vi spilt" by itself the day after. */
 const GIGS: Gig[] = [
   { date: '2027-08-07', name: 'Hyggefestivalen', place: 'Sande' },
-  { date: '2027-06-26', name: 'Eidsfossfestivalen', place: 'Eidsfoss' },
+  { date: '2027-06-25', name: 'Eidsfossfestivalen', place: 'Eidsfoss' },
   { date: '2026-10-24', name: 'Skotselv Bygdefestival', place: 'Øvre Eiker', soldOut: true },
   { date: '2026-06-19', name: 'Kamerinafestivalen', place: 'Hovin, Tinn' },
   { date: '2026-06-13', name: 'Nannestadfestivalen', place: 'Nannestad' },
