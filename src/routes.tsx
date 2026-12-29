@@ -11,6 +11,7 @@ import Merch from "./pages/Merch";
 import Julegave from "./pages/Julegave";
 import Sang from "./pages/Sang";
 import NotFoundPage from "./pages/NotFoundPage";
+import ErrorPage from "./pages/ErrorPage";
 import { LoadingSpinner } from "./components/LoadingSpinner";
 
 /**
@@ -31,6 +32,7 @@ export const routes: RouteObject[] = [
   {
     path: "/",
     element: <App />,
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <Home /> },
       { path: "konserter", element: <Konserter /> },
@@ -49,6 +51,7 @@ export const routes: RouteObject[] = [
   {
     path: "/ai",
     lazy: onDemand(() => import("./layouts/AiShell")),
+    errorElement: <ErrorPage />,
     // Shown while the dashboard chunk loads when /ai is the first page opened
     hydrateFallbackElement: pageLoading,
     children: [

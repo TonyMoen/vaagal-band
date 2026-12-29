@@ -1,17 +1,16 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import BookingCard from "../components/BookingCard"
+import Contact from "../components/ContactForm"
 import { Skeleton } from "@/components/ui/skeleton"
 import { PageHero } from "@/components/PageHero"
 import SEO from "../components/SEO"
 
-const Contact = lazy(() => import("../components/ContactForm.tsx"))
-
 export default function KontaktOss() {
-  // The form only works with JavaScript anyway, so it is loaded in the browser after the page is up.
-  // The prebuilt HTML holds a placeholder of the same size.
+  // The form only works with JavaScript anyway, so it is drawn in the browser after the page is up.
+  // The prebuilt HTML holds a placeholder of the same size. The form is part of the main file on
+  // purpose: as a file of its own it sometimes crashed the page (React error 321, December 2026).
   const [inBrowser, setInBrowser] = useState(false)
   useEffect(() => setInBrowser(true), [])
-  const placeholder = <Skeleton className="h-[520px] w-full rounded-none" />
 
   return (
     <>
@@ -35,13 +34,7 @@ export default function KontaktOss() {
             <p className="mb-5 mt-2 text-[15.5px] text-[var(--color-muted)]">
               Fyll ut skjemaet så tar vi kontakt så snart som mulig.
             </p>
-            {inBrowser ? (
-              <Suspense fallback={placeholder}>
-                <Contact />
-              </Suspense>
-            ) : (
-              placeholder
-            )}
+            {inBrowser ? <Contact /> : <Skeleton className="h-[520px] w-full rounded-none" />}
           </div>
         </div>
       </section>
