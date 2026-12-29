@@ -36,13 +36,13 @@ const PLATE =
 const GRID =
   "grid grid-cols-1 [grid-template-areas:'kicker'_'title'_'album'_'meta'_'actions'] md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[1fr_auto_auto_auto_auto] md:gap-x-8 md:[--sq:168px] md:[grid-template-areas:'._album'_'kicker_album'_'title_album'_'meta_album'_'actions_album'] lg:gap-x-12 lg:[--sq:200px] xl:[--sq:236px]"
 
-/** The cover and the countdown are two squares of the same size */
+/** The cover and the countdown are two squares of the same size, small on a phone held sideways */
 const SQUARES =
-  'mt-4 grid max-w-[440px] grid-cols-2 gap-2.5 [grid-area:album] md:mt-0 md:max-w-none md:grid-cols-[repeat(2,var(--sq))] md:self-end lg:gap-3'
+  'mt-4 grid max-w-[440px] grid-cols-2 gap-2.5 [grid-area:album] max-md:landscape:max-w-[250px] md:mt-0 md:max-w-none md:grid-cols-[repeat(2,var(--sq))] md:self-end lg:gap-3'
 
 /** From release day the countdown is gone and the cover stands alone, the same size */
 const COVER_ONLY =
-  'mt-4 w-[calc(50%_-_5px)] max-w-[215px] [grid-area:album] md:mt-0 md:w-[var(--sq)] md:max-w-none md:self-end'
+  'mt-4 w-[calc(50%_-_5px)] max-w-[215px] [grid-area:album] max-md:landscape:max-w-[120px] md:mt-0 md:w-[var(--sq)] md:max-w-none md:self-end'
 
 /** The cover's width on screen (--sq, or half the width on phones), for picking a file from srcSet */
 const COVER_SIZES =
@@ -117,12 +117,12 @@ export default function AlbumFeature() {
             <div role="timer" className="grid grid-cols-2 grid-rows-2 gap-2 lg:gap-2.5">
               {UNITS.map((unit) => (
                 <div key={unit.key} className={PLATE}>
-                  <span className="block font-condensed text-[clamp(32px,10.5vw,48px)] font-bold leading-none tabular-nums text-[var(--color-text)] md:text-[40px] lg:text-[54px] xl:text-[60px]">
+                  <span className="block font-condensed text-[clamp(32px,10.5vw,48px)] font-bold leading-none tabular-nums text-[var(--color-text)] max-md:landscape:text-[26px] md:text-[40px] lg:text-[54px] xl:text-[60px]">
                     {shown[unit.key]}
                   </span>
                   <span
                     aria-hidden="true"
-                    className="mt-1 block font-condensed text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)] min-[360px]:text-xs lg:mt-1.5 lg:text-sm"
+                    className="mt-1 block font-condensed text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--color-muted)] min-[360px]:text-xs max-md:landscape:mt-0.5 max-md:landscape:text-[10px] lg:mt-1.5 lg:text-sm"
                   >
                     {unit.label}
                   </span>

@@ -63,6 +63,7 @@ redesign follows; keep new pages and components inside them.
   so the cover, the countdown and the title never cover a face: on an ordinary laptop they hid two of
   the four. The lowest chin is 57 % down the photos, and `--clear` is the height of `AlbumFeature`
   plus a little air. Update both if the photos or that height change.
+  A phone held sideways (`max-md:landscape`) gets squares of 120 px, and the photos stay put there.
 
 ## Bundle
 

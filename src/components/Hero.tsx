@@ -154,9 +154,10 @@ function HeroBackground({
  * a small laptop or an iPhone SE, next to nothing on a big screen. --clear is the height of
  * AlbumFeature with its bottom padding, plus a little air. On phones the photos are 60 % of
  * the poster, so the sum starts from 110 %, and under 375 px the line about the party wraps.
+ * A phone held sideways gets smaller squares, so there the photos stay put.
  */
 const RAISED =
-  '[--clear:calc(144px_+_min(50vw,236px))] max-[374px]:[--clear:calc(165px_+_50vw)] [transform:translateY(min(0px,110%_-_var(--clear)))] ' +
+  '[--clear:calc(144px_+_min(50vw,236px))] max-[374px]:[--clear:calc(165px_+_50vw)] max-md:landscape:[--clear:264px] [transform:translateY(min(0px,110%_-_var(--clear)))] ' +
   'md:[--clear:236px] lg:[--clear:264px] xl:[--clear:292px] md:[transform:translateY(min(0px,43%_-_var(--clear)))] md:[mask-image:linear-gradient(to_bottom,#000_65%,transparent)]'
 
 /**
