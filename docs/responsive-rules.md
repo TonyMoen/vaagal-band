@@ -49,6 +49,20 @@ redesign follows; keep new pages and components inside them.
 - Shows the newest release whose date has passed (`latestReleaseQuery`). Turning on
   **Pin to Homepage Hero** (`pinToHero`) on a release overrides that, also before its date, which is
   how an upcoming release gets its pre-save button on the front page. The old `isLatest` flag is unused.
+- Until the debut album «Bånn Gass» is out (15 January 2027) the hero counts down to it instead
+  (`AlbumFeature`, settings in `src/lib/album.ts`). From release day it says the album is out,
+  until the album is out in Sanity or until `heroUntil` (1 March 2027). The countdown shows `--`
+  for hours, minutes and seconds in the prebuilt HTML; the clock starts after hydration (`useNow`).
+- The cover and the countdown are two squares of the same size, side by side. Below 768 px they
+  sit under the kicker, the buttons line up under them, and the big title is hidden (screen readers
+  still get it): the cover already says «Bånn Gass», and with the title as well the text covered the
+  band's faces on ordinary iPhone screens. From 768 px the squares are on the right of the text,
+  168, 200 and 236 px (`--sq`). The cover files are WebP in `src/assets/bann-gass-cover-*.webp`,
+  made from the 3000 px delivery file.
+- While the album is in the hero the band photos move up on short screens (`RAISED` in `Hero.tsx`),
+  so the cover, the countdown and the title never cover a face: on an ordinary laptop they hid two of
+  the four. The lowest chin is 57 % down the photos, and `--clear` is the height of `AlbumFeature`
+  plus a little air. Update both if the photos or that height change.
 
 ## Bundle
 

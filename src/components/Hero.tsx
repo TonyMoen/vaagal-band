@@ -4,10 +4,12 @@ import { Play } from 'lucide-react'
 import { useHero } from '@/hooks/useHero'
 import { useLatestRelease } from '@/hooks/useLatestRelease'
 import { useToday } from '@/hooks/useToday'
+import { albumInHero } from '@/lib/album'
 import { BAND } from '@/lib/band'
 import { heroPanelSrc, heroPanels } from '@/lib/photos'
 import { imageSrcSet, imageUrl } from '@/lib/sanity/image'
 import { artistNames, formatDato, isUpcoming, songPath, typeLabel } from '@/lib/songs'
+import AlbumFeature from './AlbumFeature'
 import { LoadingSpinner } from './LoadingSpinner'
 import ServiceIcon from './ServiceIcon'
 import heroImg from '../assets/hero-1920.jpg'
@@ -22,7 +24,7 @@ type Props = {
   overlay?: boolean
   /** Skip CMS fetch and use provided props directly */
   skipCms?: boolean
-  /** Explicitly disable latest release feature */
+  /** Explicitly disable the latest release (and the album countdown) */
   disableLatestRelease?: boolean
 }
 
@@ -47,6 +49,7 @@ export default function Hero({
 }: Props) {
   const { data: heroData, loading: heroLoading } = useHero()
   const { data: latestRelease, loading: releaseLoading } = useLatestRelease()
+  const today = useToday()
 
   // Show loading state while fetching from CMS
   const isLoading = !skipCms && (heroLoading || (!disableLatestRelease && releaseLoading))
@@ -61,13 +64,15 @@ export default function Hero({
 
   const cms = skipCms ? null : heroData
   const release = !disableLatestRelease && latestRelease?.coverImage ? latestRelease : null
+  // Until the debut album is out, its countdown takes the latest release's place
+  const album = !disableLatestRelease && albumInHero(today, latestRelease)
 
   return (
     <section
       id="hero"
       className={`relative isolate flex flex-col justify-end overflow-hidden bg-[var(--color-bg)] ${HERO_HEIGHT}`}
     >
-      <HeroBackground cms={cms} fallbackSrc={src} alt={cms?.title || alt} />
+      <HeroBackground cms={cms} fallbackSrc={src} alt={cms?.title || alt} raised={album} />
       {overlay && (
         <div
           className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#0A0A0A_0%,rgba(10,10,10,0.9)_26%,rgba(10,10,10,0.2)_60%,rgba(10,10,10,0.45)_100%)]"
@@ -75,13 +80,13 @@ export default function Hero({
         />
       )}
 
-      {release ? (
+      {album || release ? (
         <>
           {/* The page's h1: band name and genre, small on screen, first in the outline */}
           <h1 className="container-page absolute inset-x-0 top-4 font-condensed text-[13px] font-semibold uppercase leading-snug tracking-[0.2em] text-[var(--color-text)]/90 md:top-6 md:text-[15px]">
             Vågal · Populært bygdeband · {TAGLINE}
           </h1>
-          <ReleaseFeature release={release} />
+          {album ? <AlbumFeature /> : release && <ReleaseFeature release={release} />}
         </>
       ) : (
         <div className="container-page w-full pb-8 md:pb-12">
@@ -106,16 +111,18 @@ function HeroBackground({
   cms,
   fallbackSrc,
   alt,
+  raised,
 }: {
   cms: HeroContent | null
   fallbackSrc: string
   alt: string
+  raised: boolean
 }) {
   const className = 'absolute inset-0 -z-20 h-full w-full object-cover object-[center_60%]'
   const panels = heroPanels(cms)
 
   if (panels.length) {
-    return <HeroPanels panels={panels} />
+    return <HeroPanels panels={panels} raised={raised} />
   }
 
   if (!cms?.image) {
@@ -142,6 +149,17 @@ function HeroBackground({
 }
 
 /**
+ * The album feature is taller than a release and fills the right side too. On short screens
+ * the photos move up until the lowest chin, 57 % down the photos, is above it: about 90 px on
+ * a small laptop or an iPhone SE, next to nothing on a big screen. --clear is the height of
+ * AlbumFeature with its bottom padding, plus a little air. On phones the photos are 60 % of
+ * the poster, so the sum starts from 110 %, and under 375 px the line about the party wraps.
+ */
+const RAISED =
+  '[--clear:calc(144px_+_min(50vw,236px))] max-[374px]:[--clear:calc(165px_+_50vw)] [transform:translateY(min(0px,110%_-_var(--clear)))] ' +
+  'md:[--clear:236px] lg:[--clear:264px] xl:[--clear:292px] md:[transform:translateY(min(0px,43%_-_var(--clear)))] md:[mask-image:linear-gradient(to_bottom,#000_65%,transparent)]'
+
+/**
  * Band photos side by side in equal panels, a thin black gap between them. Each one is
  * cropped on its own around its hotspot (the face), so everyone stays in view from
  * narrow strips on a phone to a wide screen. Below 1024 px the CDN already cuts a
@@ -149,9 +167,11 @@ function HeroBackground({
  * On phones the strips only fill the top of the poster and fade out above the
  * release: at full height the heads would come out wider than the strips.
  */
-function HeroPanels({ panels }: { panels: HeroPanel[] }) {
+function HeroPanels({ panels, raised }: { panels: HeroPanel[]; raised: boolean }) {
   return (
-    <div className="absolute inset-x-0 top-0 -z-20 flex h-[60%] gap-[2px] bg-black [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] md:h-full md:[mask-image:none]">
+    <div
+      className={`absolute inset-x-0 top-0 -z-20 flex h-[60%] gap-[2px] bg-black [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] md:h-full ${raised ? RAISED : 'md:[mask-image:none]'}`}
+    >
       {panels.map((panel) => {
         const focus = {
           '--x': `${(panel.hotspot?.x ?? 0.5) * 100}%`,

@@ -6,6 +6,7 @@
  * linked below. No time, price or age limit is shown unless it is written here.
  */
 import { BAND, SITE_URL } from '@/lib/band'
+import { RELEASE_PARTY_TICKETS_URL } from '@/lib/links'
 import { BAND_ID } from '@/lib/schema'
 import { eventParts, isoWithOsloOffset, longDate, monthShort } from '@/lib/concerts'
 
@@ -95,7 +96,7 @@ export const GIFT_CONCERTS: GiftConcert[] = [
     ageLimit: 20,
     price: 325,
     // The band's own Hoopla page: 325 kr including fees (Tony confirmed sharing it 14.12.2026)
-    ticketUrl: 'https://vaagalband.hoopla.no/event/vaagal-stasjonsgaarden',
+    ticketUrl: RELEASE_PARTY_TICKETS_URL,
     seller: 'Hoopla',
   },
   {
